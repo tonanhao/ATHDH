@@ -1,0 +1,45 @@
+{
+  "file": "samples\\metadata_suspicious_sample.docx",
+  "file_size": 1481,
+  "verdict": "CLEAN",
+  "score": 15,
+  "scan_time": "2026-03-20T10:25:22.098155",
+  "findings": [
+    {
+      "vector": "METADATA_ANOMALY",
+      "severity": "LOW",
+      "description": "Suspicious high revision count: 25",
+      "location": "docProps/core.xml",
+      "score": 5
+    },
+    {
+      "vector": "METADATA_ANOMALY",
+      "severity": "MEDIUM",
+      "description": "Suspicious keyword in metadata: payload_author exploit_builder malicious document exploit payload",
+      "location": "docProps/core.xml",
+      "score": 10
+    }
+  ],
+  "parts": [
+    {
+      "path": "[Content_Types].xml",
+      "content_type": "application/xml",
+      "size": 557
+    },
+    {
+      "path": "docProps/core.xml",
+      "content_type": "application/vnd.openxmlformats-package.core-properties+xml",
+      "size": 711
+    },
+    {
+      "path": "word/document.xml",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
+      "size": 227
+    },
+    {
+      "path": "_rels/.rels",
+      "content_type": null,
+      "size": 450
+    }
+  ]
+}

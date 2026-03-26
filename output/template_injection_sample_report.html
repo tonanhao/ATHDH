@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOCX Analyzer Report</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0f1117;
+      color: #e6edf3;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #21262d;
+    }
+    .header-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .header h1 { font-size: 1.5rem; font-weight: 700; }
+    .header p { color: #8b949e; font-size: 0.875rem; margin-top: 0.25rem; }
+
+    .verdict-card {
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid;
+    }
+    .verdict-card.CLEAN { background: #0d1f0d; border-color: #238636; }
+    .verdict-card.SUSPICIOUS { background: #2d2000; border-color: #9e6a03; }
+    .verdict-card.MALICIOUS { background: #2d0d0d; border-color: #da3633; }
+
+    .verdict-title { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .CLEAN .verdict-title { color: #3fb950; }
+    .SUSPICIOUS .verdict-title { color: #d29922; }
+    .MALICIOUS .verdict-title { color: #f85149; }
+
+    .verdict-meta { color: #8b949e; font-size: 0.9rem; }
+    .verdict-meta span { margin-right: 1.5rem; }
+    .verdict-score { color: #e6edf3; font-weight: 700; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .summary-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .summary-card .label { color: #8b949e; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .summary-card .value { font-size: 1.5rem; font-weight: 700; margin-top: 0.5rem; }
+
+    .severity-bar {
+      height: 8px;
+      border-radius: 4px;
+      margin-top: 0.75rem;
+      overflow: hidden;
+    }
+    .severity-segments { display: flex; height: 8px; border-radius: 4px; }
+    .seg-clean { background: #238636; }
+    .seg-medium { background: #9e6a03; }
+    .seg-high { background: #bd561d; }
+    .seg-critical { background: #da3633; }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .findings { margin-bottom: 2rem; }
+    .finding-item {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 0.75rem;
+      border-left: 4px solid;
+    }
+    .finding-item.LOW { border-left-color: #3fb950; }
+    .finding-item.MEDIUM { border-left-color: #9e6a03; }
+    .finding-item.HIGH { border-left-color: #bd561d; }
+    .finding-item.CRITICAL { border-left-color: #da3633; }
+
+    .finding-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .finding-severity {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+    .LOW .finding-severity { background: #0d1f0d; color: #3fb950; }
+    .MEDIUM .finding-severity { background: #2d2000; color: #d29922; }
+    .HIGH .finding-severity { background: #2d0d00; color: #f0883e; }
+    .CRITICAL .finding-severity { background: #2d0d0d; color: #f85149; }
+
+    .finding-score {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #8b949e;
+    }
+    .finding-description { font-size: 0.9rem; line-height: 1.5; }
+    .finding-location {
+      font-size: 0.8rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+      font-family: 'Consolas', 'Monaco', monospace;
+    }
+
+    .parts-table { width: 100%; border-collapse: collapse; }
+    .parts-table th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      background: #161b22;
+      color: #8b949e;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid #21262d;
+    }
+    .parts-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #21262d;
+      font-size: 0.85rem;
+      font-family: 'Consolas', 'Monaco', monospace;
+    }
+    .parts-table tr:hover td { background: #161b22; }
+    .parts-table .size { color: #8b949e; text-align: right; }
+
+    .footer {
+      text-align: center;
+      color: #484f58;
+      font-size: 0.8rem;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #21262d;
+    }
+    .no-findings {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      color: #3fb950;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon" style="background:#161b22;">&#128196;</div>
+      <div>
+        <h1>DOCX Malware Analyzer</h1>
+        <p>Automated threat analysis report</p>
+      </div>
+    </div>
+
+    <div class="verdict-card SUSPICIOUS">
+      <div class="verdict-title">!! SUSPICIOUS</div>
+      <div class="verdict-meta">
+        <span>&#128196; template_injection_sample.docx</span>
+        <span>&#128190; 1007 B</span>
+        <span class="verdict-score">Score: 35</span>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="label">Threat Vectors</div>
+        <div class="value">1</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Files Scanned</div>
+        <div class="value">3</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Risk Level</div>
+        <div class="value" style="color:
+          #d29922
+          ">
+          MEDIUM
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Scanned At</div>
+        <div class="value" style="font-size:1rem;">2026-03-20 10:28:22</div>
+      </div>
+    </div>
+
+    <div class="findings">
+      <div class="section-title">Findings (1)</div>
+      
+        
+        <div class="finding-item CRITICAL">
+          <div class="finding-header">
+            <span class="finding-severity">CRITICAL</span>
+            <span class="finding-score">+35</span>
+          </div>
+          <div class="finding-description">External template injection detected: http://evil.example.com/malicious.dotm</div>
+          <div class="finding-location">&#128193; _rels\.rels (Id=rId2)</div>
+        </div>
+        
+      
+    </div>
+
+    
+    <div style="margin-bottom:2rem;">
+      <div class="section-title">Scanned Parts (3)</div>
+      <div style="background:#161b22;border:1px solid #21262d;border-radius:12px;overflow:hidden;">
+        <table class="parts-table">
+          <thead>
+            <tr>
+              <th>Part Path</th>
+              <th>Content Type</th>
+              <th class="size">Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>[Content_Types].xml</td>
+              <td style="color:#8b949e;">application/xml</td>
+              <td class="size">440 B</td>
+            </tr>
+            
+            <tr>
+              <td>word/document.xml</td>
+              <td style="color:#8b949e;">application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml</td>
+              <td class="size">283 B</td>
+            </tr>
+            
+            <tr>
+              <td>_rels/.rels</td>
+              <td style="color:#8b949e;">unknown</td>
+              <td class="size">470 B</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+
+    <div class="footer">
+      Generated by DOCX Malware Analyzer &mdash; An toan he dieu hanh va ngon ngu lap trinh
+    </div>
+  </div>
+</body>
+</html>

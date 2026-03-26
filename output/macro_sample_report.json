@@ -1,0 +1,64 @@
+{
+  "file": "samples\\macro_sample.docx",
+  "file_size": 1537,
+  "verdict": "MALICIOUS",
+  "score": 110,
+  "scan_time": "2026-03-20T10:25:22.084972",
+  "findings": [
+    {
+      "vector": "VBA_MACRO",
+      "severity": "MEDIUM",
+      "description": "VBA macro detected in document",
+      "location": "word\\vbaProject.bin",
+      "score": 10
+    },
+    {
+      "vector": "AUTO_OPEN",
+      "severity": "HIGH",
+      "description": "AutoOpen / Document_Open macro detected",
+      "location": "word\\vbaProject.bin",
+      "score": 30
+    },
+    {
+      "vector": "SHELL_CALL",
+      "severity": "CRITICAL",
+      "description": "Shell/PowerShell execution detected: shell",
+      "location": "word\\vbaProject.bin",
+      "score": 40
+    },
+    {
+      "vector": "YARA_MATCH",
+      "severity": "HIGH",
+      "description": "YARA match: VBA_AutoExec_Shell — VBA macro with AutoOpen and Shell execution",
+      "location": "word\\vbaProject.bin",
+      "score": 30
+    }
+  ],
+  "parts": [
+    {
+      "path": "[Content_Types].xml",
+      "content_type": "application/xml",
+      "size": 617
+    },
+    {
+      "path": "word/document.xml",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
+      "size": 281
+    },
+    {
+      "path": "word/vbaProject.bin",
+      "content_type": "application/vnd.ms-office.vbaProject",
+      "size": 158
+    },
+    {
+      "path": "word/_rels/document.xml.rels",
+      "content_type": "application/vnd.openxmlformats-package.relationships+xml",
+      "size": 295
+    },
+    {
+      "path": "_rels/.rels",
+      "content_type": null,
+      "size": 302
+    }
+  ]
+}

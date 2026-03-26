@@ -1,0 +1,45 @@
+{
+  "file": "samples\\clean_sample.docx",
+  "file_size": 2354,
+  "verdict": "CLEAN",
+  "score": 0,
+  "scan_time": "2026-03-20T10:25:22.026036",
+  "findings": [],
+  "parts": [
+    {
+      "path": "[Content_Types].xml",
+      "content_type": "application/xml",
+      "size": 814
+    },
+    {
+      "path": "docProps/app.xml",
+      "content_type": "application/vnd.openxmlformats-officedocument.extended-properties+xml",
+      "size": 235
+    },
+    {
+      "path": "docProps/core.xml",
+      "content_type": "application/vnd.openxmlformats-package.core-properties+xml",
+      "size": 587
+    },
+    {
+      "path": "word/document.xml",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
+      "size": 286
+    },
+    {
+      "path": "word/styles.xml",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml",
+      "size": 255
+    },
+    {
+      "path": "word/_rels/document.xml.rels",
+      "content_type": "application/vnd.openxmlformats-package.relationships+xml",
+      "size": 287
+    },
+    {
+      "path": "_rels/.rels",
+      "content_type": null,
+      "size": 599
+    }
+  ]
+}

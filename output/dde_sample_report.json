@@ -1,0 +1,40 @@
+{
+  "file": "samples\\dde_sample.docx",
+  "file_size": 1090,
+  "verdict": "MALICIOUS",
+  "score": 80,
+  "scan_time": "2026-03-20T10:25:22.038486",
+  "findings": [
+    {
+      "vector": "DDE_FIELD",
+      "severity": "CRITICAL",
+      "description": "DDE command injection detected: DDEAUTO c:\\\\windows\\\\system32\\\\cmd.exe",
+      "location": "C:\\Users\\PHONG\\AppData\\Local\\Temp\\docx_analyzer_9zldrb_v\\word\\document.xml",
+      "score": 40
+    },
+    {
+      "vector": "YARA_MATCH",
+      "severity": "CRITICAL",
+      "description": "YARA match: DDE_Command_Injection — DDE field code with command execution",
+      "location": "word\\document.xml",
+      "score": 40
+    }
+  ],
+  "parts": [
+    {
+      "path": "[Content_Types].xml",
+      "content_type": "application/xml",
+      "size": 440
+    },
+    {
+      "path": "word/document.xml",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
+      "size": 694
+    },
+    {
+      "path": "_rels/.rels",
+      "content_type": null,
+      "size": 302
+    }
+  ]
+}

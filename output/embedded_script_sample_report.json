@@ -1,0 +1,38 @@
+{
+  "file": "samples\\embedded_script_sample.docx",
+  "file_size": 1091,
+  "verdict": "SUSPICIOUS",
+  "score": 35,
+  "scan_time": "2026-03-20T10:25:22.064368",
+  "findings": [
+    {
+      "vector": "EMBEDDED_SCRIPT",
+      "severity": "HIGH",
+      "description": "Embedded script file: script.bat",
+      "location": "word\\embeddings\\script.bat",
+      "score": 35
+    }
+  ],
+  "parts": [
+    {
+      "path": "[Content_Types].xml",
+      "content_type": "application/xml",
+      "size": 440
+    },
+    {
+      "path": "word/document.xml",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
+      "size": 235
+    },
+    {
+      "path": "word/embeddings/script.bat",
+      "content_type": null,
+      "size": 22
+    },
+    {
+      "path": "_rels/.rels",
+      "content_type": null,
+      "size": 302
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "file": "samples\\template_injection_sample.docx",
+  "file_size": 1007,
+  "verdict": "SUSPICIOUS",
+  "score": 35,
+  "scan_time": "2026-03-20T10:25:22.107742",
+  "findings": [
+    {
+      "vector": "TEMPLATE_INJECTION",
+      "severity": "CRITICAL",
+      "description": "External template injection detected: http://evil.example.com/malicious.dotm",
+      "location": "_rels\\.rels (Id=rId2)",
+      "score": 35
+    }
+  ],
+  "parts": [
+    {
+      "path": "[Content_Types].xml",
+      "content_type": "application/xml",
+      "size": 440
+    },
+    {
+      "path": "word/document.xml",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
+      "size": 283
+    },
+    {
+      "path": "_rels/.rels",
+      "content_type": null,
+      "size": 470
+    }
+  ]
+}

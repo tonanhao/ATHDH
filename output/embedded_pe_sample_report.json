@@ -1,0 +1,45 @@
+{
+  "file": "samples\\embedded_pe_sample.docx",
+  "file_size": 1164,
+  "verdict": "MALICIOUS",
+  "score": 100,
+  "scan_time": "2026-03-20T10:25:22.053001",
+  "findings": [
+    {
+      "vector": "EMBEDDED_PE",
+      "severity": "CRITICAL",
+      "description": "Embedded PE executable detected (MZ header)",
+      "location": "word\\embeddings\\oleObject1.bin",
+      "score": 50
+    },
+    {
+      "vector": "YARA_MATCH",
+      "severity": "CRITICAL",
+      "description": "YARA match: Embedded_PE_Executable — PE executable embedded in document (MZ + PE signature)",
+      "location": "word\\embeddings\\oleObject1.bin",
+      "score": 50
+    }
+  ],
+  "parts": [
+    {
+      "path": "[Content_Types].xml",
+      "content_type": "application/xml",
+      "size": 567
+    },
+    {
+      "path": "word/document.xml",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
+      "size": 271
+    },
+    {
+      "path": "word/embeddings/oleObject1.bin",
+      "content_type": "application/vnd.openxmlformats-officedocument.oleObject",
+      "size": 172
+    },
+    {
+      "path": "_rels/.rels",
+      "content_type": null,
+      "size": 455
+    }
+  ]
+}
